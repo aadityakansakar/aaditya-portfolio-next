@@ -1489,9 +1489,9 @@ header nav :is(a, button):active {
 .tour[data-connected] .projects-exhibit {
   position: fixed;
   left: 50%;
-  top: clamp(78px, 11.5dvh, 110px);
+  top: clamp(64px, 9.2dvh, 88px);
   translate: -50% 0;
-  width: min(calc(var(--rig) * 0.41), 27vw, 352px);
+  width: min(calc(var(--rig) * 0.42), 27.5vw, 360px);
   z-index: 4;
 }
 .tour[data-stop="projects"] .skill-orbit {
@@ -1625,19 +1625,19 @@ header nav :is(a, button):active {
 }
 @media (max-aspect-ratio: 6/5) {
   .tour[data-connected] .projects-exhibit {
-    top: clamp(66px, 9.5dvh, 80px);
+    top: clamp(58px, 8dvh, 68px);
     translate: -50% 0;
-    width: min(74vw, 29dvh, 255px);
+    width: min(76vw, 30dvh, 268px);
   }
   .tour[data-connected] .projects-exhibit[data-tab="thumbnails"] {
-    top: clamp(66px, 9.5dvh, 80px);
+    top: clamp(58px, 8dvh, 68px);
     translate: -50% 0;
-    width: min(86vw, 36dvh, 326px);
+    width: min(88vw, 37dvh, 336px);
   }
   .tour[data-connected] .projects-exhibit[data-tab="figma"] {
-    top: clamp(66px, 9.5dvh, 80px);
+    top: clamp(58px, 8dvh, 68px);
     translate: -50% 0;
-    width: min(74vw, 29dvh, 255px);
+    width: min(76vw, 30dvh, 268px);
   }
   .exhibit-tabs {
     position: relative;
