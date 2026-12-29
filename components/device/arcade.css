@@ -1,0 +1,174 @@
+dialog.arcade {
+  border: none;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  overflow: visible;
+  color: #f1f0ec;
+  max-width: min(94vw, 490px);
+}
+dialog.arcade::backdrop {
+  background: rgba(9, 9, 8, 0.8);
+  backdrop-filter: blur(8px);
+}
+dialog.arcade[open] .cabinet {
+  animation: arcade-pop 0.28s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+@keyframes arcade-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+.cabinet {
+  width: min(94vw, 470px);
+  border-radius: 26px;
+  padding: 18px 20px 20px;
+  background: linear-gradient(160deg, #e7e5df, #cdcbc4);
+  color: #1c1b18;
+  box-shadow:
+    inset 0 2px 3px #ffffffd8,
+    inset 0 -8px 16px #00000028,
+    0 28px 90px #00000090;
+  border: 1px solid #ffffff88;
+}
+.cabinet-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font: 700 13px var(--mono);
+  letter-spacing: 0.04em;
+}
+.cabinet .brand {
+  font: 900 18px "Inter Variable", sans-serif;
+  letter-spacing: -0.05em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #1a1917;
+  color: #fff;
+}
+.cabinet .indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d56213;
+  box-shadow: 0 0 8px #d5621388;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.cabinet .indicator[data-running] {
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55eaa;
+}
+.cabinet-bar strong {
+  margin-right: auto;
+  text-transform: uppercase;
+  color: #181715;
+  font-weight: 800;
+}
+.cabinet-bar button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #0002;
+  background: #ffffffaa;
+  color: #181715;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.cabinet-bar button:hover:not(:disabled) {
+  background: #181715;
+  color: #fff;
+  transform: translateY(-1px);
+}
+.cabinet-bar button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.cabinet-bar button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.well {
+  background: #121110;
+  border-radius: 16px;
+  padding: 10px 12px 12px;
+  box-shadow:
+    inset 0 4px 12px #000,
+    0 1px 0 #ffffff99;
+}
+.well .hud {
+  display: flex;
+  justify-content: space-between;
+  font: 650 11px var(--mono);
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+.well .hud b {
+  color: #fb923c;
+  font-weight: 800;
+}
+.well canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: #0b1020;
+  touch-action: none;
+  cursor: pointer;
+}
+.deck {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.25fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.deck .arcade-btn {
+  position: static;
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid #0003;
+  background: #2b2a29;
+  color: #fff;
+  font: 700 13px var(--mono);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow:
+    0 4px 0 #111,
+    inset 0 1px 1px #ffffff33;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+  user-select: none;
+  touch-action: manipulation;
+  display: grid;
+  place-items: center;
+}
+.deck .arcade-btn.fire {
+  background: #f57836;
+  color: #191728;
+  box-shadow:
+    0 4px 0 #9f3e0c,
+    inset 0 1px 1px #ffffff66;
+}
+.deck .arcade-btn.roll {
+  background: #38bdf8;
+  color: #082f49;
+  box-shadow:
+    0 4px 0 #0369a1,
+    inset 0 1px 1px #ffffff66;
+}
+.deck .arcade-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.deck .arcade-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #111;
+}
+.cabinet .note {
+  margin: 12px 0 0;
+  text-align: center;
+  font: 500 11px/1.4 var(--mono);
+  color: #52514d;
+}
