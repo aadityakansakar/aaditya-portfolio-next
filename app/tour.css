@@ -1489,8 +1489,8 @@ header nav :is(a, button):active {
 .tour[data-connected] .projects-exhibit {
   position: fixed;
   left: 50%;
-  top: calc(var(--middle) - var(--rig) * 0.175);
-  translate: -50% -50%;
+  top: clamp(78px, 11.5dvh, 110px);
+  translate: -50% 0;
   width: min(calc(var(--rig) * 0.41), 27vw, 352px);
   z-index: 4;
 }
@@ -1602,7 +1602,16 @@ header nav :is(a, button):active {
   text-overflow: ellipsis;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px) and (min-width: 581px) {
+  .desktop {
+    display: revert;
+  }
+  header nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 580px) {
   header {
     gap: 10px;
   }
@@ -1616,17 +1625,65 @@ header nav :is(a, button):active {
 }
 @media (max-aspect-ratio: 6/5) {
   .tour[data-connected] .projects-exhibit {
-    top: calc(var(--middle) - var(--rig) * 0.21);
-    width: min(82vw, 318px);
+    top: clamp(66px, 9.5dvh, 80px);
+    translate: -50% 0;
+    width: min(74vw, 29dvh, 255px);
+  }
+  .tour[data-connected] .projects-exhibit[data-tab="thumbnails"] {
+    top: clamp(66px, 9.5dvh, 80px);
+    translate: -50% 0;
+    width: min(86vw, 36dvh, 326px);
+  }
+  .tour[data-connected] .projects-exhibit[data-tab="figma"] {
+    top: clamp(66px, 9.5dvh, 80px);
+    translate: -50% 0;
+    width: min(74vw, 29dvh, 255px);
+  }
+  .exhibit-tabs {
+    position: relative;
+    left: 50%;
+    translate: -50% 0;
+    flex-wrap: nowrap;
+    width: max-content;
+    max-width: 92vw;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .tour[data-connected] .projects-exhibit[data-tab="figma"] .figma-thumb-wrap {
+    aspect-ratio: 16 / 9 !important;
+  }
+  .tour[data-connected] .projects-exhibit[data-tab="figma"] .figma-quick-open {
+    display: none;
+  }
+  .exhibit-tab {
+    padding: 3px 7px;
+    font-size: 9.5px;
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .thumb-grid {
+    gap: 6px;
+  }
+  .thumb-card .card-meta small,
+  .project-card .card-meta small {
+    display: none;
+  }
+  .thumb-card .card-meta strong,
+  .project-card .card-meta strong {
+    font-size: 9.5px;
   }
   .project-grid {
-    gap: 8px;
+    gap: 6px;
   }
   .project-card {
-    padding: 4px;
+    padding: 3px;
   }
-  .project-card .card-meta strong {
-    font-size: 11px;
+  .project-card .card-meta {
+    padding: 3px 2px 1px;
+  }
+  .project-card .play-pill {
+    padding: 3px 7px;
+    font-size: 9.5px;
   }
 }
 
@@ -2045,35 +2102,7 @@ header nav :is(a, button):active {
   color: #ff6f3c;
 }
 
-@media (max-aspect-ratio: 6/5) {
-  .tour[data-connected] .projects-exhibit[data-tab="thumbnails"] {
-    top: calc(var(--middle) - var(--rig) * 0.21);
-    width: min(88vw, 344px);
-  }
-  .tour[data-connected] .projects-exhibit[data-tab="figma"] {
-    top: calc(var(--middle) - var(--rig) * 0.21);
-    width: min(82vw, 318px);
-  }
-  .tour[data-connected] .projects-exhibit[data-tab="figma"] .figma-thumb-wrap {
-    aspect-ratio: 16 / 9 !important;
-  }
-  .tour[data-connected] .projects-exhibit[data-tab="figma"] .figma-quick-open {
-    display: none;
-  }
-  .exhibit-tab {
-    padding: 4px 8px;
-    font-size: 10px;
-  }
-  .thumb-grid {
-    gap: 6px;
-  }
-  .thumb-card .card-meta small {
-    display: none;
-  }
-  .thumb-card .card-meta strong {
-    font-size: 9.5px;
-  }
-}
+/* Responsive overrides unified above */
 
 /* Thumbnail Lightbox & Figma Dialog */
 .orbit-card.thumbnail-dialog,
