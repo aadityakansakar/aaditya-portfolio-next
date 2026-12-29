@@ -174,8 +174,12 @@ export function connectTimeline(
     if (!dragging) navigate(Math.round(range.valueAsNumber));
   }
   function resize() {
+    const keep = selected;
     cancel();
     measure();
+    if (keep > 0 && sections[keep]) {
+      sections[keep].scrollIntoView({ behavior: "instant" });
+    }
     sync();
   }
   function interrupt() {
@@ -208,6 +212,12 @@ export function connectTimeline(
   });
   for (const label of labels) labelSizes.observe(label);
   measure();
+  if (location.hash) {
+    const hashIndex = sections.findIndex((s) => "#" + s.id === location.hash);
+    if (hashIndex > 0) {
+      sections[hashIndex].scrollIntoView({ behavior: "instant" });
+    }
+  }
   sync();
   nav.closest(".tour")?.setAttribute("data-connected", "");
   return () => {

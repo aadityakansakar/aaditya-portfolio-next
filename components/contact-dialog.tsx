@@ -12,7 +12,8 @@ export function openContactDialog() {
 
 export function ContactDialog() {
   const ref = useRef<HTMLDialogElement>(null);
-  const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [subject, setSubject] = useState("Video Editing Inquiry — Portfolio");
   const [note, setNote] = useState(
     "Hi Aaditya, I'd love to work with you on my upcoming YouTube / Reels project.",
@@ -20,8 +21,11 @@ export function ContactDialog() {
 
   useEffect(() => {
     const onOpen = () => {
-      setCopiedField(null);
-      ref.current?.showModal();
+      setCopiedEmail(false);
+      setCopiedPhone(false);
+      if (ref.current && !ref.current.open) {
+        ref.current.showModal();
+      }
     };
     window.addEventListener(CONTACT_EVENT, onOpen);
     return () => window.removeEventListener(CONTACT_EVENT, onOpen);
@@ -30,10 +34,25 @@ export function ContactDialog() {
   async function copyValue(value: string, field: "email" | "phone") {
     try {
       await navigator.clipboard.writeText(value);
-      setCopiedField(field);
-      window.setTimeout(() => setCopiedField(null), 2200);
     } catch {
-      setCopiedField(field);
+      // Fallback copy for restricted clipboards
+      const tmp = document.createElement("textarea");
+      tmp.value = value;
+      tmp.style.position = "fixed";
+      tmp.style.opacity = "0";
+      document.body.appendChild(tmp);
+      tmp.select();
+      try {
+        document.execCommand("copy");
+      } catch {}
+      tmp.remove();
+    }
+    if (field === "email") {
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2400);
+    } else {
+      setCopiedPhone(true);
+      window.setTimeout(() => setCopiedPhone(false), 2400);
     }
   }
 
@@ -81,7 +100,7 @@ export function ContactDialog() {
         <h2 id="contact-dialog-title">Let&apos;s edit something great.</h2>
         <p className="contact-sub">
           Write a quick note below and send it straight via Gmail, WhatsApp, or
-          your mail app.
+          your default mail app.
         </p>
 
         <div className="contact-compose">
@@ -131,16 +150,16 @@ export function ContactDialog() {
             className="copy-pill"
             onClick={() => copyValue(profile.email, "email")}
           >
-            {copiedField === "email" ? <Check size={14} /> : <Copy size={14} />}
-            {copiedField === "email" ? "Copied!" : profile.email}
+            {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
+            {copiedEmail ? "Copied!" : profile.email}
           </button>
           <button
             type="button"
             className="copy-pill"
             onClick={() => copyValue(profile.whatsappDisplay, "phone")}
           >
-            {copiedField === "phone" ? <Check size={14} /> : <Copy size={14} />}
-            {copiedField === "phone" ? "Copied!" : profile.whatsappDisplay}
+            {copiedPhone ? <Check size={14} /> : <Copy size={14} />}
+            {copiedPhone ? "Copied!" : profile.whatsappDisplay}
           </button>
         </div>
       </article>

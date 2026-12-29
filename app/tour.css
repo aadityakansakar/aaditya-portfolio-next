@@ -2207,3 +2207,99 @@ header nav :is(a, button):active {
   object-fit: cover;
   display: block;
 }
+
+
+/* --- Contact Section Responsive Actions & Modal Bounds --- */
+.orbit-card {
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+}
+.orbit-card::backdrop {
+  backdrop-filter: blur(10px);
+  background: rgba(8, 9, 14, 0.84);
+}
+@media (max-width: 560px) {
+  .orbit-card article {
+    padding: 18px 16px;
+  }
+  .orbit-card h2 {
+    font-size: 24px;
+    margin: 12px 0 6px;
+  }
+  .contact-compose textarea {
+    min-height: 62px;
+  }
+}
+
+.contact-inline {
+  display: none;
+}
+@media (max-aspect-ratio: 6/5),
+  (max-width: 790px) and (orientation: portrait),
+  (max-height: 530px) and (min-aspect-ratio: 6/5) {
+  .contact-inline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+    width: min(100%, 340px);
+    margin-inline: auto;
+    pointer-events: auto;
+  }
+  .contact-inline .contact-chip {
+    width: 100%;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--ink);
+    color: var(--paper);
+    font: 650 12px var(--mono);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .contact-chip.primary {
+    background: #ff6932;
+    border-color: #ff6932;
+    color: #16110e;
+  }
+  .contact-chip.whatsapp {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+  }
+  .contact-chip:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+  .contact-chip:active {
+    transform: scale(0.95);
+  }
+  .contact-top-link {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    font: 550 12px var(--mono);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    color: var(--ink);
+    justify-self: center;
+    padding: 4px 8px;
+  }
+  .tour[data-stop="contact"] .skill-orbit {
+    top: calc(var(--middle) - var(--rig) * 0.145);
+    --ry: calc(var(--rig) * 0.128);
+    --rx: min(calc(var(--rig) * 0.34), 34vw);
+  }
+}
+
+/* Keep theme switch text colors synced cleanly */
+:root,
+header,
+.timeline {
+  transition: color 0.12s ease, background-color 0.18s ease;
+}

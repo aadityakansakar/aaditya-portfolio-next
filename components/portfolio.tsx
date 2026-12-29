@@ -215,6 +215,42 @@ export function Portfolio({
             Available for YouTube channels, thumbnails, Figma UI prototypes, and
             Shorts/Reels packages. Message directly on WhatsApp or email.
           </p>
+          <div className="contact-inline">
+            <button
+              type="button"
+              className="contact-chip primary"
+              onClick={openContactDialog}
+            >
+              <Mail size={14} /> Email
+            </button>
+            <a
+              className="contact-chip whatsapp"
+              href={profile.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={14} /> WhatsApp
+            </a>
+            <a
+              className="contact-chip"
+              href={profile.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <a
+              className="contact-chip"
+              href={profile.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn ↗
+            </a>
+            <a href="#top" className="contact-top-link">
+              Back to top ↑
+            </a>
+          </div>
         </div>
         <aside>
           <div className="contact-links">
