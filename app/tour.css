@@ -2303,3 +2303,54 @@ header,
 .timeline {
   transition: color 0.12s ease, background-color 0.18s ease;
 }
+
+.maintenance-screen {
+  min-height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 48px);
+  background: var(--paper);
+  color: var(--ink);
+}
+.maintenance-card {
+  width: min(100%, 440px);
+  padding: clamp(28px, 5vw, 40px);
+  border-radius: 18px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  display: grid;
+  gap: 14px;
+  text-align: center;
+  justify-items: center;
+}
+.maintenance-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.maintenance-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ff6932;
+}
+.maintenance-card h1 {
+  font-size: clamp(28px, 4.5vw, 38px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.maintenance-card p {
+  max-width: 34ch;
+  font-size: clamp(14px, 1.5vw, 16px);
+  line-height: 1.5;
+  color: var(--muted);
+}
